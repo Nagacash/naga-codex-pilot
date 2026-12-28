@@ -54,7 +54,7 @@ import Testing
         try fm.createDirectory(at: url.appendingPathComponent("Contents/MacOS"), withIntermediateDirectories: true)
         try fm.createDirectory(at: url.appendingPathComponent("Contents/Resources"), withIntermediateDirectories: true)
         let plist: [String: Any] = ["CFBundleIdentifier": id, "CFBundleShortVersionString": version,
-                                    "CFBundleExecutable": "Naga Codex", "CFBundlePackageType": "APPL"]
+                                    "CFBundleExecutable": "NagaCodex", "CFBundlePackageType": "APPL"]
         try PropertyListSerialization.data(fromPropertyList: plist, format: .xml, options: 0)
             .write(to: url.appendingPathComponent("Contents/Info.plist"))
         try "#!/bin/sh\necho \(version)\n".write(to: url.appendingPathComponent("Contents/MacOS/NagaCodex"), atomically: true, encoding: .utf8)
