@@ -27,9 +27,9 @@ from openskydive.update import FEED_REPO as REPO  # the one place the feed repo 
 
 MANIFEST = "openskydive-update.json"
 NAMES = {
-    "macos-arm64": "OpenSkydive-macOS.dmg",
-    "windows-x64": "OpenSkydive-windows-x64.msi",
-    "linux-x86_64": "OpenSkydive-linux-x86_64.AppImage",
+    "macos-arm64": "NagaCodex-macOS.dmg",
+    "windows-x64": "NagaCodex-windows-x64.msi",
+    "linux-x86_64": "NagaCodex-linux-x86_64.AppImage",
 }
 
 

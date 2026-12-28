@@ -77,7 +77,7 @@ def test_age_handles_recent_old_naive_and_bad_dates():
 def test_report_without_record_prompts_to_open_the_app():
     lines, fixes = app_readiness.report(None)
     assert "no status recorded" in lines[0]
-    assert len(fixes) == 1 and "Open OpenSkydive.app once" in fixes[0]
+    assert len(fixes) == 1 and "Open NagaCodex.app once" in fixes[0]
 
 
 def test_report_lists_each_missing_readiness_item_and_fix():

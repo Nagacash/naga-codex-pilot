@@ -61,10 +61,10 @@ class Executor:
                 res.posted_t = self.clock.now()
                 return res
             # On macOS, app management is handled by the app client.
-            res.error = f"{cmd.verb} needs the OpenSkydive app client"
+            res.error = f"{cmd.verb} needs the Naga Codex app client"
             return res
         if cmd.verb == "copy" and self.live:
-            res.error = "copy needs the OpenSkydive app client"
+            res.error = "copy needs the Naga Codex app client"
             return res
         if cmd.verb not in INPUT_VERBS:
             res.posted_t = self.clock.now()

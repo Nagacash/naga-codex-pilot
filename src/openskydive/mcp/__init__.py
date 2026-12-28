@@ -1,4 +1,4 @@
-"""OpenSkydive MCP tools. The app is the only live input backend."""
+"""Naga Codex MCP tools. The app is the only live input backend."""
 
 import asyncio
 import hmac

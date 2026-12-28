@@ -70,7 +70,7 @@ enum OnboardingRender {
     }
 
     static func run(to dir: String) -> Bool {
-        KeychainStore.service = "ai.openskydive.onboarding-render"
+        KeychainStore.service = "cloud.nagacodex.onboarding-render"
         let app = NSApplication.shared
         app.setActivationPolicy(.prohibited)
         let out = URL(fileURLWithPath: dir)
@@ -110,5 +110,5 @@ enum OnboardingRender {
         return ok
     }
 
-    static let suite = "ai.openskydive.app.onboarding-render"
+    static let suite = "cloud.nagacodex.app.onboarding-render"
 }

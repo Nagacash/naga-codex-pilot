@@ -56,6 +56,8 @@ public enum BrainLaunch {
                  defaultModel: "default", keyHint: "Uses your own Codex CLI (codex login), no API key"),
         Provider(name: ClaudePlan.providerName, vendor: "claudecode", keyAccount: nil,
                  defaultModel: "default", keyHint: "Uses your own Claude Code CLI (claude auth login), no API key"),
+        Provider(name: "Punani", vendor: "punani", keyAccount: nil,
+                 defaultModel: "default", keyHint: "Uses your own Punani CLI (punani --init), no key here"),
         Provider(name: "Demo", vendor: "fake", keyAccount: nil,
                  defaultModel: "demo", keyHint: "A scripted model for a first look: no key, no network"),
     ]
@@ -134,7 +136,7 @@ public enum BrainLaunch {
         let p = provider(named: name)
         var note = "Using the brain already running at \(brainURL)."
         if let account = p.keyAccount, keySaved {
-            note += " Your \(p.name) key is saved in OpenSkydive, but this brain was started outside the app and uses its own environment (\(account))."
+            note += " Your \(p.name) key is saved in Naga Codex, but this brain was started outside the app and uses its own environment (\(account))."
         }
         return note
     }
@@ -196,11 +198,11 @@ public enum BrainLaunch {
     public struct Command: Equatable, Sendable {
         public var executable: String
         public var arguments: [String]
-        /// True for the brain shipped inside OpenSkydive.app (the DMG build).
+        /// True for the brain shipped inside NagaCodex.app (the DMG build).
         public var bundled = false
     }
 
-    /// The brain shipped inside OpenSkydive.app by scripts/build_dmg.sh: a
+    /// The brain shipped inside NagaCodex.app by scripts/build_dmg.sh: a
     /// relocatable CPython with the pinned brain in its site-packages.
     public static let bundledBrainDir = "Contents/Resources/brain"
     public static func bundledPython(bundlePath: String) -> String {
@@ -217,7 +219,7 @@ public enum BrainLaunch {
         case notInstalled
     }
 
-    /// The repo root when the app runs from `<root>/app/build/OpenSkydive.app`.
+    /// The repo root when the app runs from `<root>/app/build/NagaCodex.app`.
     public static func rootNextTo(bundlePath: String) -> String {
         URL(fileURLWithPath: bundlePath).deletingLastPathComponent().deletingLastPathComponent()
             .deletingLastPathComponent().path
@@ -301,7 +303,7 @@ public enum BrainLaunch {
     }
 
     public static let notInstalledMessage =
-        "OpenSkydive could not find its brain. In the OpenSkydive folder, run: make app"
+        "Naga Codex could not find its brain. In the Naga Codex folder, run: make app"
 
     /// Turn the tail of the brain's log into one plain sentence. `bundled`:
     /// the brain shipped inside the app, so the fix is a fresh download, not
@@ -310,10 +312,10 @@ public enum BrainLaunch {
         let t = logTail
         if bundled && (t.contains("No module named") || t.contains("ModuleNotFoundError")
             || t.contains("Library not loaded") || t.contains("code signature")) {
-            return "OpenSkydive's built-in brain is damaged. Download OpenSkydive again and replace the app."
+            return "Naga Codex's built-in brain is damaged. Download Naga Codex again and replace the app."
         }
         if t.contains("No module named") || t.contains("ModuleNotFoundError") {
-            return "The brain's Python setup is incomplete. In the OpenSkydive folder, run: make app"
+            return "The brain's Python setup is incomplete. In the Naga Codex folder, run: make app"
         }
         if t.contains("already in use") || t.contains("Address already in use") || t.contains("Errno 48") {
             return "Port \(port) is taken by another program. Quit it, or change the brain URL in Settings."
@@ -328,6 +330,6 @@ public enum BrainLaunch {
         if let last, !last.isEmpty {
             return "The brain stopped: \(last.prefix(160))"
         }
-        return "The brain did not start. See ~/Library/Logs/OpenSkydive/brain.log"
+        return "The brain did not start. See ~/Library/Logs/NagaCodex/brain.log"
     }
 }

@@ -1,5 +1,5 @@
 """The always-on live session: one realtime model hears the user and watches
-the screen; its function calls become OpenSkydive line commands.
+the screen; its function calls become Naga Codex line commands.
 
     mic PCM ──────────────┐
     screen frames (≤fps) ─┼─> LiveBackend (Gemini Live / OpenAI Realtime / Qwen)
@@ -33,17 +33,17 @@ from .base import LiveBackend, LiveEvent, Usage
 from .reference import ReferenceWindow
 from .resolve import Found, Resolver
 
-LIVE_PROMPT = f"""You are OpenSkydive, a voice and screen assistant on the user's {"Windows PC" if sys.platform == "win32" else "Mac"}. You hear the user live and see their screen as a video (about one frame per second; the newest frame is the current screen).
+LIVE_PROMPT = f"""You are Naga Codex, a voice and screen assistant on the user's {"Windows PC" if sys.platform == "win32" else "Mac"}. You hear the user live and see their screen as a video (about one frame per second; the newest frame is the current screen).
 
 Act with tools as soon as the request is clear, even mid-sentence; harmless steps need no permission. Keep spoken replies to a few words and never read out coordinates.
 
 Tools:
-- act(lines): run OpenSkydive command lines in order, one per item:
+- act(lines): run Naga Codex command lines in order, one per item:
     click @"target"    double @"target"    move @"target"    scroll @"target" 0 5
     type "text"        press enter         press {"ctrl" if sys.platform == "win32" else "cmd"}+a       wait 300
     open "Notepad"     for Windows app launches (supports Notepad, Calculator, Paint)
     close "Notepad"    ask a matching Windows app window to close
-  @"target" is a short description of a visible element ("search field", "Search button", "second result"); OpenSkydive locates it. A ref from find (@t1) also works. Never write pixel coordinates.
+  @"target" is a short description of a visible element ("search field", "Search button", "second result"); Naga Codex locates it. A ref from find (@t1) also works. Never write pixel coordinates.
   If a click does not change the screen, do not repeat that same click more than twice; check the screen or tell the user what is blocking it.
   To fill a field: click @"the field", then type "text", then press enter if it should submit.
 - find(target): check whether an element exists and where; returns a ref like t1.
@@ -62,7 +62,7 @@ If a tool fails, fix it or tell the user in a few words. If the user corrects yo
 TOOLS = [
     ToolSpec(
         "act",
-        'Run OpenSkydive command lines in order (click @"target", type "text", press KEY, scroll, wait). Use @"description" or a find ref instead of coordinates. Repeating an unchanged single click more than twice is stopped.',
+        'Run Naga Codex command lines in order (click @"target", type "text", press KEY, scroll, wait). Use @"description" or a find ref instead of coordinates. Repeating an unchanged single click more than twice is stopped.',
         {
             "type": "object",
             "properties": {
@@ -739,7 +739,7 @@ class LiveAgent:
             await asyncio.gather(job, return_exceptions=True)
         d = self.s.describe(self.s.tasks.get(task_id))
         note = (d.get("notes") or [""])[-1]
-        await self.backend.send_text(f"[OpenSkydive note] Delegated task #{task_id} ended ({d['state']}): {note}"[:500])
+        await self.backend.send_text(f"[Naga Codex note] Delegated task #{task_id} ended ({d['state']}): {note}"[:500])
 
     # ----------------------------------------------------------------- report
     def summary(self) -> dict[str, Any]:

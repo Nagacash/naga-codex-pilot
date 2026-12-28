@@ -1,10 +1,10 @@
-"""Built-in updates: find, fetch and prove a newer OpenSkydive release.
+"""Built-in updates: find, fetch and prove a newer Naga Codex release.
 
 Nothing here runs on its own. The app (or `openskydive update ...`) calls it only
 after the user asked: "Check for Updates..." or the opt-in daily check.
 
 What a check sends: one GET to the GitHub releases API with two headers,
-`Accept` and `User-Agent: OpenSkydive-update-check`. No cookies, no auth, no
+`Accept` and `User-Agent: NagaCodex-update-check`. No cookies, no auth, no
 body, no machine or user id. A download adds GETs for the signed manifest,
 its signature and the installer, all from the same public release.
 
@@ -42,8 +42,8 @@ from urllib.parse import urljoin, urlsplit
 
 # The public repo the releases come from. scripts/export_public.py rewrites
 # it to the repo named by --repo-url.
-FEED_REPO = "Anil-matcha/open-skydive"
-USER_AGENT = "OpenSkydive-update-check"
+FEED_REPO = "Nagacash/naga-codex-pilot"
+USER_AGENT = "NagaCodex-update-check"
 TIMEOUT = 10.0  # seconds per connect and per read
 MANIFEST_NAME = "openskydive-update.json"
 SIGNATURE_NAME = MANIFEST_NAME + ".sig"
@@ -294,7 +294,7 @@ def verify_signature(manifest: bytes, signature_b64: bytes, keys: list[bytes]) -
             return
         except InvalidSignature:
             continue
-    raise UpdateError("The update is not signed by OpenSkydive's update key, so it was refused.")
+    raise UpdateError("The update is not signed by Naga Codex's update key, so it was refused.")
 
 
 # ---------------------------------------------------------------- manifest
@@ -438,7 +438,7 @@ def _find(feed: Feed, current: tuple[int, int, int], platform: str, keys: list[b
         raise UpdateError("GitHub's answer was not readable. Try again later.") from None
     rel = pick_release(releases, current)
     if rel is None:
-        return {"status": "up_to_date", "message": "OpenSkydive is up to date."}
+        return {"status": "up_to_date", "message": "Naga Codex is up to date."}
     tag = rel["tag_name"]
     manifest_raw = fetch(feed, feed.asset_url(tag, MANIFEST_NAME), MAX_MANIFEST_BYTES, timeout=timeout)
     sig = fetch(feed, feed.asset_url(tag, SIGNATURE_NAME), MAX_SIGNATURE_BYTES, timeout=timeout)
@@ -453,7 +453,7 @@ def _find(feed: Feed, current: tuple[int, int, int], platform: str, keys: list[b
         return {
             "status": "no_build",
             "version": m.version,
-            "message": f"OpenSkydive {m.version} has no build for this computer ({platform}).",
+            "message": f"Naga Codex {m.version} has no build for this computer ({platform}).",
         }
     return Found(m, asset, feed.download_base + f"/{feed.repo}/releases/tag/{tag}")
 
@@ -562,8 +562,8 @@ def cmd_update(args) -> int:
 
 def _sentence(out: dict) -> str:
     if out["status"] == "downloaded":
-        return f"OpenSkydive {out['version']} downloaded and verified: {out['path']}"
-    return f"OpenSkydive {out['version']} is available (you have {out['current']}). Notes: {out['notes_url']}"
+        return f"Naga Codex {out['version']} downloaded and verified: {out['path']}"
+    return f"Naga Codex {out['version']} is available (you have {out['current']}). Notes: {out['notes_url']}"
 
 
 def _own_version() -> str:

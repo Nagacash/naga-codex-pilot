@@ -180,15 +180,15 @@ struct SpeechRecognitionSection: View {
             })) {
                 ForEach(BrainLaunch.Voice.languages, id: \.code) { Text($0.name).tag($0.code) }
             }
-            Text("Applies to the brain OpenSkydive starts. Cloud speech sends audio to the speech provider; the transcript goes to your selected model either way.")
+            Text("Applies to the brain Naga Codex starts. Cloud speech sends audio to the speech provider; the transcript goes to your selected model either way.")
                 .font(T.callout).foregroundStyle(P.ink2)
         }
         Section(header: FormHeader("On-device speech models")) {
             if !models.available {
-                Text("The OpenSkydive brain could not be started. Run make app from the project folder, then reopen Settings.")
+                Text("The Naga Codex brain could not be started. Run make app from the project folder, then reopen Settings.")
                     .font(T.callout).foregroundStyle(P.ink2)
             } else if models.needsRuntime {
-                Text("On-device speech support is missing from this brain. Reinstall from source with Python 3.12 or 3.13, or install the OpenSkydive DMG that includes it.")
+                Text("On-device speech support is missing from this brain. Reinstall from source with Python 3.12 or 3.13, or install the Naga Codex DMG that includes it.")
                     .font(T.callout).foregroundStyle(P.ink2)
             }
             ForEach(LocalSpeechModel.all) { model in modelRow(model) }

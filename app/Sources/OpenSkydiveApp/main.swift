@@ -5,14 +5,14 @@ import OpenSkydiveClient
 import OpenSkydiveCore
 import SwiftUI
 
-// OpenSkydive: menu-bar app. The Drop lives on screen; this shell is the quiet
+// Naga Codex: menu-bar app. The Drop lives on screen; this shell is the quiet
 // utility around it (popover, onboarding, settings, history).
 //
-//   OpenSkydive.app                      normal launch
+//   NagaCodex.app                      normal launch
 //   OpenSkydiveApp --shot popover|onboarding|settings|history [--theme light|dark] [--frame-file PATH]
 //                                     render one window with sample data for screenshots
 //                                     (no brain connection, no microphone, no prompts)
-//   OpenSkydive --self-test DIR          onboarding to the Demo model and a dry run with the
+//   Naga Codex --self-test DIR          onboarding to the Demo model and a dry run with the
 //                                     app's own brain, settings isolated (see SelfTest.swift)
 //   OpenSkydiveApp --render-onboarding DIR
 //                                     every onboarding screen to PNG (ImageRenderer, light
@@ -45,7 +45,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
         updateItem.action = #selector(UpdateController.menuAction)
         appMenu.addItem(updateItem)
         appMenu.addItem(.separator())
-        appMenu.addItem(withTitle: "Quit OpenSkydive", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        appMenu.addItem(withTitle: "Quit Naga Codex", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         appItem.submenu = appMenu
         main.addItem(appItem)
         let editItem = NSMenuItem()
@@ -77,7 +77,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
         item.button?.target = self
         item.button?.action = #selector(togglePopover)
         item.button?.sendAction(on: [.leftMouseUp, .rightMouseUp])
-        item.button?.setAccessibilityLabel("OpenSkydive")
+        item.button?.setAccessibilityLabel("Naga Codex")
         statusItem = item
 
         popover.behavior = .transient
@@ -117,7 +117,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
         show("onboarding")
     }
 
-    /// Opening OpenSkydive again (Dock, Finder, Spotlight) opens the command box,
+    /// Opening Naga Codex again (Dock, Finder, Spotlight) opens the command box,
     /// so it is reachable even when the menu-bar icon hides behind the notch.
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
         if !state.onboarded { show("onboarding") } else { openCommandBox() }
@@ -162,14 +162,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
             openHistory: { [weak self] in self?.show("history") }).background(P.surface))
         let p = NSPanel(contentViewController: host)
         p.styleMask = [.titled, .closable, .fullSizeContentView]
-        p.title = "OpenSkydive"
+        p.title = "Naga Codex"
         p.titleVisibility = .hidden
         p.titlebarAppearsTransparent = true
         p.level = .floating
         p.hidesOnDeactivate = false
         p.isReleasedWhenClosed = false
         p.collectionBehavior = [.moveToActiveSpace, .fullScreenAuxiliary]
-        p.setAccessibilityLabel("OpenSkydive command box")
+        p.setAccessibilityLabel("Naga Codex command box")
         if let screen = NSScreen.main {
             p.setFrameOrigin(CommandBox.floatingOrigin(size: p.frame.size, visibleFrame: screen.visibleFrame))
         }
@@ -236,13 +236,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
             b.imagePosition = .imageLeading
             b.title = " " + state.menuBarTitle
             b.toolTip = "\(state.sendingText). Hold \(state.companion.talk.display) to talk."
-            b.setAccessibilityLabel("OpenSkydive\(word). \(state.sendingText)")
+            b.setAccessibilityLabel("Naga Codex\(word). \(state.sendingText)")
         } else {
             item.length = NSStatusItem.squareLength
             b.title = ""
             b.imagePosition = .imageOnly
-            b.toolTip = "OpenSkydive: hold \(state.companion.talk.display) to talk. Not sending anything."
-            b.setAccessibilityLabel("OpenSkydive\(word)")
+            b.toolTip = "Naga Codex: hold \(state.companion.talk.display) to talk. Not sending anything."
+            b.setAccessibilityLabel("Naga Codex\(word)")
         }
     }
 
@@ -266,7 +266,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
             check.isEnabled = u.menuEnabled
             m.addItem(check)
             if let old = u.installer.rollbackVersion {
-                let back = NSMenuItem(title: "Go back to OpenSkydive \(old)…", action: #selector(UpdateController.rollbackAction),
+                let back = NSMenuItem(title: "Go back to Naga Codex \(old)…", action: #selector(UpdateController.rollbackAction),
                                       keyEquivalent: "")
                 back.target = u
                 m.addItem(back)
@@ -276,7 +276,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
         let settings = NSMenuItem(title: "Settings…", action: #selector(openSettingsWindow), keyEquivalent: ",")
         settings.target = self
         m.addItem(settings)
-        m.addItem(withTitle: "Quit OpenSkydive", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        m.addItem(withTitle: "Quit Naga Codex", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         return m
     }
 
@@ -311,7 +311,7 @@ enum AppWindows {
     static func make(_ name: String, state: AppState, onboardingDone: @escaping () -> Void = {}) -> NSWindow {
         let view: AnyView
         var style: NSWindow.StyleMask = [.titled, .closable, .miniaturizable]
-        var title = "OpenSkydive"
+        var title = "Naga Codex"
         switch name {
         case "onboarding":
             view = AnyView(OnboardingView(state: state, finish: onboardingDone))
@@ -326,7 +326,7 @@ enum AppWindows {
             style.insert(.fullSizeContentView)
         case "disclosure":
             view = AnyView(DisclosureView(state: state, done: onboardingDone))
-            title = "What OpenSkydive sends"
+            title = "What Naga Codex sends"
         default:
             view = AnyView(PopoverView(state: state).background(.regularMaterial))
         }

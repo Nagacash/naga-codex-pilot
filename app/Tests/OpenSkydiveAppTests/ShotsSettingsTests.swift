@@ -19,7 +19,7 @@ private final class MemoryDefaults: UserDefaults {
     let marker = "shots-isolation-\(UUID().uuidString)"
 
     // A shot's own store is a named throwaway suite, never the standard settings.
-    #expect(Shots.suite == "ai.openskydive.app.shots")
+    #expect(Shots.suite == "cloud.nagacodex.app.shots")
     #expect(Shots.suite != Bundle.main.bundleIdentifier)
 
     Shots.isolateSettings(store: MemoryDefaults())

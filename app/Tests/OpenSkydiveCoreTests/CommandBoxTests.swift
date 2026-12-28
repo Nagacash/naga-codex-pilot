@@ -96,7 +96,7 @@ private let right = CGRect(x: 832, y: 950, width: 680, height: 32)
 @Test func everyOpenSkydiveShortcutNeedsItsOwnKeys() {
     let c = ShortcutRules.conflict(Shortcut.defaultTalk, others: [Shortcut.defaultTalk])
     #expect(c?.blocking == true)
-    #expect(c?.message.contains("already a OpenSkydive shortcut") == true)
+    #expect(c?.message.contains("already a Naga Codex shortcut") == true)
     #expect(!ShortcutRules.allowed(Shortcut(keyCode: 53, modifiers: [.control]), others: []))  // Esc
     #expect(!ShortcutRules.allowed(Shortcut("cmd+space")!, others: []))  // Spotlight
 }

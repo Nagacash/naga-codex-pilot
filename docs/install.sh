@@ -1,11 +1,11 @@
 #!/bin/sh
-# Install OpenSkydive, the open-source voice and screen agent, in one line:
+# Install Naga Codex, the open-source voice and screen agent, in one line:
 #
-#   curl -fsSL https://anil-matcha.github.io/open-skydive/install.sh | sh
+#   curl -fsSL https://nagacodex.cloud/install.sh | sh
 #
-# macOS 14+: downloads OpenSkydive-macOS.dmg from the latest release of
-# https://github.com/Anil-matcha/open-skydive, checks it against SHA256SUMS from the same release, copies
-# OpenSkydive.app to /Applications (or ~/Applications when /Applications is not
+# macOS 14+: downloads NagaCodex-macOS.dmg from the latest release of
+# https://github.com/Nagacash/naga-codex-pilot, checks it against SHA256SUMS from the same release, copies
+# NagaCodex.app to /Applications (or ~/Applications when /Applications is not
 # writable), clears the download quarantine flag on that app only, and opens it.
 # Linux: puts the AppImage in ~/.local/bin/openskydive after the same check.
 # Windows: prints the MSI link.
@@ -14,16 +14,16 @@
 # anything is mounted or installed. It never uses sudo.
 #
 # Optional settings (environment):
-#   OPENSKYDIVE_INSTALL_DIR   where OpenSkydive.app (macOS) or openskydive (Linux) goes
+#   OPENSKYDIVE_INSTALL_DIR   where NagaCodex.app (macOS) or openskydive (Linux) goes
 #   OPENSKYDIVE_NO_OPEN=1     do not open the app when done
 #   OPENSKYDIVE_RELEASE_URL   fetch release files from here instead (mirrors, tests)
 #   OPENSKYDIVE_OS, OPENSKYDIVE_ARCH   override uname (tests)
 set -eu
 
-REPO='Anil-matcha/open-skydive'
-DMG_NAME=OpenSkydive-macOS.dmg
-APPIMAGE_NAME=OpenSkydive-linux-x86_64.AppImage
-MSI_NAME=OpenSkydive-windows-x64.msi
+REPO='Nagacash/naga-codex-pilot'
+DMG_NAME=NagaCodex-macOS.dmg
+APPIMAGE_NAME=NagaCodex-linux-x86_64.AppImage
+MSI_NAME=NagaCodex-windows-x64.msi
 SUMS_NAME=SHA256SUMS
 
 TMP=""
@@ -96,7 +96,7 @@ download_checked() {
 install_macos() {
   ver=$(sw_vers -productVersion 2>/dev/null || echo 0)
   major=${ver%%.*}
-  [ "$major" -ge 14 ] 2>/dev/null || fail "OpenSkydive needs macOS 14 or newer (this Mac has $ver)."
+  [ "$major" -ge 14 ] 2>/dev/null || fail "Naga Codex needs macOS 14 or newer (this Mac has $ver)."
   command -v hdiutil >/dev/null 2>&1 || fail "hdiutil not found"
 
   if [ -n "${OPENSKYDIVE_INSTALL_DIR:-}" ]; then
@@ -114,30 +114,30 @@ install_macos() {
   mkdir "$MNT"
   hdiutil attach -nobrowse -readonly -noautoopen -quiet -mountpoint "$MNT" "$TMP/$DMG_NAME" \
     || fail "could not open $DMG_NAME"
-  [ -d "$MNT/OpenSkydive.app" ] || fail "OpenSkydive.app is not in $DMG_NAME"
+  [ -d "$MNT/NagaCodex.app" ] || fail "NagaCodex.app is not in $DMG_NAME"
 
   mkdir -p "$DEST" || fail "cannot create $DEST"
   [ -w "$DEST" ] || fail "cannot write to $DEST"
-  STAGE="$DEST/.OpenSkydive.app.installing"
+  STAGE="$DEST/.NagaCodex.app.installing"
   rm -rf "$STAGE"
-  ditto "$MNT/OpenSkydive.app" "$STAGE" || fail "could not copy OpenSkydive.app to $DEST"
+  ditto "$MNT/NagaCodex.app" "$STAGE" || fail "could not copy NagaCodex.app to $DEST"
   hdiutil detach -quiet "$MNT" >/dev/null 2>&1 || hdiutil detach -force -quiet "$MNT" >/dev/null 2>&1 || true
   MNT=""
 
-  if [ -e "$DEST/OpenSkydive.app" ]; then
-    rm -rf "$DEST/OpenSkydive.app" || fail "could not replace $DEST/OpenSkydive.app"
+  if [ -e "$DEST/NagaCodex.app" ]; then
+    rm -rf "$DEST/NagaCodex.app" || fail "could not replace $DEST/NagaCodex.app"
   fi
-  mv "$STAGE" "$DEST/OpenSkydive.app" || fail "could not move OpenSkydive.app into $DEST"
+  mv "$STAGE" "$DEST/NagaCodex.app" || fail "could not move NagaCodex.app into $DEST"
   STAGE=""
   # Only this app, and only after its checksum matched.
-  xattr -dr com.apple.quarantine "$DEST/OpenSkydive.app" 2>/dev/null || true
-  say "Installed $DEST/OpenSkydive.app"
+  xattr -dr com.apple.quarantine "$DEST/NagaCodex.app" 2>/dev/null || true
+  say "Installed $DEST/NagaCodex.app"
 
-  if pgrep -x OpenSkydive >/dev/null 2>&1; then
-    say "OpenSkydive is running: quit it from the menu bar and open it again to use this version."
+  if pgrep -x Naga Codex >/dev/null 2>&1; then
+    say "Naga Codex is running: quit it from the menu bar and open it again to use this version."
   fi
   if [ "${OPENSKYDIVE_NO_OPEN:-0}" != 1 ]; then
-    open "$DEST/OpenSkydive.app" || say "Open it from $DEST."
+    open "$DEST/NagaCodex.app" || say "Open it from $DEST."
   fi
 }
 
@@ -175,7 +175,7 @@ main() {
       say "  $BASE/$MSI_NAME"
       say "Check it against $BASE/$SUMS_NAME"
       ;;
-    *) fail "no OpenSkydive build for $os" ;;
+    *) fail "no Naga Codex build for $os" ;;
   esac
 }
 

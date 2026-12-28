@@ -115,8 +115,8 @@ public final class LaunchAtLogin {
     public var note: String? {
         if let lastError { return lastError }
         switch service.state {
-        case .needsApproval: return "Approve OpenSkydive in System Settings > General > Login Items."
-        case .unavailable: return "Available once OpenSkydive runs as an app from its bundle."
+        case .needsApproval: return "Approve Naga Codex in System Settings > General > Login Items."
+        case .unavailable: return "Available once Naga Codex runs as an app from its bundle."
         default: return nil
         }
     }

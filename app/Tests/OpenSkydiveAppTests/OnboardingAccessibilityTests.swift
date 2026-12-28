@@ -38,8 +38,8 @@ import Testing
 
 @MainActor
 func onboardingState() -> AppState {
-    KeychainStore.service = "ai.openskydive.onboarding-tests"  // never the real keys
-    let suite = "ai.openskydive.app.onboarding-tests"
+    KeychainStore.service = "cloud.nagacodex.onboarding-tests"  // never the real keys
+    let suite = "cloud.nagacodex.app.onboarding-tests"
     let store = UserDefaults(suiteName: suite)!  // never the real settings
     store.removePersistentDomain(forName: suite)
     let s = AppState(store: store)
@@ -71,17 +71,17 @@ func spoken(_ step: OnboardingStep, _ state: AppState) async -> [OBAccessibility
 
 /// What each screen must give VoiceOver, controls and text.
 let expectedLabels: [OnboardingStep: [String]] = [
-    .welcome: ["OpenSkydive", "Get started"],
+    .welcome: ["Naga Codex", "Get started"],
     .model: ["Step 1 of 6: Model", "Pick your model", "ChatGPT plan", "OpenAI key", "Other providers", "Fully local",
              "OpenAI API key", "Check and save key", "Model name", "Just looking? Use the Demo model", "Back", "Skip", "Continue"],
-    .share: ["Step 2 of 6: What is sent", "What is sent, and to whom", "OpenSkydive sends your screen",
+    .share: ["Step 2 of 6: What is sent", "What is sent, and to whom", "Naga Codex sends your screen",
              "Share: Whole screen", "Share: Private mode: one app", "Back", "I understand"],
-    .permissions: ["Let OpenSkydive see, hear and act", "Accessibility: ", "Screen Recording: ", "Microphone: ", "Back", "Continue"],
+    .permissions: ["Let Naga Codex see, hear and act", "Accessibility: ", "Screen Recording: ", "Microphone: ", "Back", "Continue"],
     .voice: ["Talk to it", "to talk, in any app", "Speech to text: On this Mac", "Speech to text: Cloud",
              "Also speak replies", "Reply voice: On this Mac", "Reply voice: OpenAI", "Play a test reply", "Skip", "Continue"],
     .modes: ["How it works with you", "Background", "Guide", "Private mode", "Press Escape twice to stop everything",
              "asks first", "Skip", "Continue"],
-    .firstTry: ["Try it safely", "Show me", "Practice: ", "on your screen", "to open OpenSkydive from any app", "Open OpenSkydive at login",
+    .firstTry: ["Try it safely", "Show me", "Practice: ", "on your screen", "to open Naga Codex from any app", "Open Naga Codex at login",
                 "Remember my recent tasks", "Back", "Done"],
 ]
 

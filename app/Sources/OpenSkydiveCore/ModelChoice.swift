@@ -44,11 +44,11 @@ public enum ModelChoice {
         let why = p.scripted ? demoNotice : "\(p.name) needs a key before it can work."
         if chatgpt.usable {
             return Offer(provider: ChatGPTPlan.providerName, title: "Use my ChatGPT plan",
-                         note: why + " You are signed in to ChatGPT in the Codex CLI, so OpenSkydive can use that plan with no API key.")
+                         note: why + " You are signed in to ChatGPT in the Codex CLI, so Naga Codex can use that plan with no API key.")
         }
         if claude.usable {
             return Offer(provider: ClaudePlan.providerName, title: "Use my Claude plan",
-                         note: why + " You are signed in to Claude in the Claude Code CLI, so OpenSkydive can use that plan with no API key.")
+                         note: why + " You are signed in to Claude in the Claude Code CLI, so Naga Codex can use that plan with no API key.")
         }
         if let ready = BrainLaunch.providers.first(where: { q in q.keyAccount.map(keySaved) ?? false }) {
             return Offer(provider: ready.name, title: "Use \(ready.name)",

@@ -2,11 +2,11 @@
 
 `claudecode:` runs the Claude Code CLI the user already installed and signed in
 with (`claude auth login`), so people with a Claude subscription can run
-OpenSkydive without an API key. The approach follows how a local Claude engine
+Naga Codex without an API key. The approach follows how a local Claude engine
 is driven elsewhere: one non-interactive `claude -p` turn, stream-json in and
 out, the screenshot sent as a base64 image block on stdin.
 
-What OpenSkydive does and does not do here:
+What Naga Codex does and does not do here:
 
 - It finds `claude` in the usual install folders, then absolute PATH folders,
   and only runs a binary that nobody but root, admins or the user can replace
@@ -35,7 +35,7 @@ from .chatgpt import _candidate_dirs, _path_dirs, trusted_executable
 
 SIGN_IN_HINT = "Run `claude auth login` in Terminal and sign in with your Claude account."
 INSTALL_HINT = (
-    "OpenSkydive could not find a trusted Claude Code CLI. Install it yourself (see docs.claude.com/claude-code), "
+    "Naga Codex could not find a trusted Claude Code CLI. Install it yourself (see docs.claude.com/claude-code), "
     "run `claude auth login`, or set OPENSKYDIVE_CLAUDE_BIN to its absolute path."
 )
 # Nothing the model could use to act on the machine.

@@ -98,7 +98,7 @@ struct AppReadinessView: View {
         case .unreachable(_):
             return Check(id: "brain", title: "Brain connection", detail: "The configured brain is not reachable.", mark: .attention)
         case .off:
-            return Check(id: "brain", title: "Brain connection", detail: "OpenSkydive is not connected.", mark: .attention)
+            return Check(id: "brain", title: "Brain connection", detail: "Naga Codex is not connected.", mark: .attention)
         }
     }
 
@@ -177,7 +177,7 @@ struct AppReadinessView: View {
         let appBrain = state.brain.running ? "yes" : "no"
         let rows = checks.map { "- \($0.title): \($0.mark.rawValue)" }.joined(separator: "\n")
         return """
-        OpenSkydive sanitized support report
+        Naga Codex sanitized support report
         App version: \(version)
         Operating system: \(osVersion)
         Readiness: \(readiness.rawValue)

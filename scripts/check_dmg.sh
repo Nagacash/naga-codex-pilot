@@ -1,10 +1,10 @@
 #!/bin/sh
-# Prove a OpenSkydive.dmg works on this Mac without any outside Python:
+# Prove a NagaCodex.dmg works on this Mac without any outside Python:
 # mount it read-only, run the app's own self-test from the mounted volume with
 # a PATH that has no Homebrew, pyenv, uv or system Python, and check that the
 # app started its bundled brain, picked the Demo model and finished a dry run.
 #
-#   scripts/check_dmg.sh [path/to/OpenSkydive.dmg]      default: dist/OpenSkydive.dmg
+#   scripts/check_dmg.sh [path/to/NagaCodex.dmg]      default: dist/NagaCodex.dmg
 #
 # Uses only tools every Mac has (hdiutil, codesign, plutil, grep). Writes the
 # self-test output (result.json, brain.log, three onboarding PNGs) to
@@ -15,7 +15,7 @@ set -eu
 # Resolved (pwd -P), as dmg_brain.py resolves the paths it builds from, so a
 # checkout reached through a symlink is still found by the leak check below.
 ROOT="$(cd "$(dirname "$0")/.." && pwd -P)"
-DMG="${1:-$ROOT/dist/OpenSkydive.dmg}"
+DMG="${1:-$ROOT/dist/NagaCodex.dmg}"
 OUT="${OPENSKYDIVE_CHECK_OUT:-$ROOT/build/dmg/check}"
 MNT="$ROOT/build/dmg/mnt"
 CLEAN_PATH=/bin:/sbin
@@ -28,7 +28,7 @@ mkdir -p "$OUT" "$MNT"
 echo "== mount $DMG (read-only)"
 hdiutil attach -quiet -nobrowse -readonly -noautoopen -mountpoint "$MNT" "$DMG"
 trap 'hdiutil detach -quiet "$MNT" 2>/dev/null || hdiutil detach -quiet -force "$MNT" 2>/dev/null || true' EXIT INT TERM
-APP="$MNT/OpenSkydive.app"
+APP="$MNT/NagaCodex.app"
 PY="$APP/Contents/Resources/brain/python/bin/python3"
 [ -x "$PY" ] || fail "no bundled brain at $PY"
 codesign --verify --strict --deep "$APP" || fail "the app's signature does not verify"
@@ -56,10 +56,10 @@ if env -i PATH="$CLEAN_PATH" /bin/sh -c 'command -v python3 || command -v python
 fi
 echo "   none"
 
-echo "== OpenSkydive --self-test (onboarding > Demo model > disclosure > dry run)"
+echo "== Naga Codex --self-test (onboarding > Demo model > disclosure > dry run)"
 START=$(date +%s)
 env -i HOME="$HOME" USER="${USER:-}" LOGNAME="${LOGNAME:-}" PATH="$CLEAN_PATH" \
-  "$APP/Contents/MacOS/OpenSkydive" --self-test "$OUT" >"$OUT/self-test.out" 2>"$OUT/self-test.err" || true
+  "$APP/Contents/MacOS/NagaCodex" --self-test "$OUT" >"$OUT/self-test.out" 2>"$OUT/self-test.err" || true
 END=$(date +%s)
 [ -f "$OUT/result.json" ] || { cat "$OUT/self-test.err" >&2; fail "the self-test wrote no result"; }
 
@@ -93,7 +93,7 @@ LOGGED="${LOGGED%% (Python *}"
 [ "$GATE" = "true" ] || fail "something connected before the disclosure was accepted"
 [ "$BUNDLED" = "true" ] && [ "$(resolve "$EXE")" = "$PY_R" ] || fail "the app did not start its bundled brain"
 case "$LINE" in
-  "brain python: "*" (Python "*", bundled in OpenSkydive.app)") ;;
+  "brain python: "*" (Python "*", bundled in NagaCodex.app)") ;;
   *) fail "the brain's startup log does not name the bundled interpreter" ;;
 esac
 [ "$(resolve "$LOGGED")" = "$PY_R" ] || fail "the brain's startup log names another interpreter: $LOGGED"

@@ -10,11 +10,11 @@ public enum KeychainWrite {
 }
 
 /// API keys live in the login Keychain as generic passwords (service
-/// `ai.openskydive.app`, account = the env var name). They are never read back
+/// `cloud.nagacodex.app`, account = the env var name). They are never read back
 /// into the UI, only "Saved in Keychain", and never written to files.
 /// `OPENSKYDIVE_KEYCHAIN_SERVICE` points tests at a throwaway service.
 public enum KeychainStore {
-    public static var service = ProcessInfo.processInfo.environment["OPENSKYDIVE_KEYCHAIN_SERVICE"] ?? "ai.openskydive.app"
+    public static var service = ProcessInfo.processInfo.environment["OPENSKYDIVE_KEYCHAIN_SERVICE"] ?? "cloud.nagacodex.app"
 
     @discardableResult
     public static func save(_ value: String, account: String) -> Bool {

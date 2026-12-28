@@ -233,7 +233,7 @@ import Testing
         // Below the target's menu, another app's window still refuses outside it.
         #expect(refused([row(target, layer: 101, 450, 150, 150, 200), row(other, layer: 0, 0, 0, 800, 600), base], 300, 300))
 
-        // OpenSkydive's own windows: skipped only when they ignore mouse events.
+        // Naga Codex's own windows: skipped only when they ignore mouse events.
         let overlay = [row(own, layer: 1000, 0, 0, 800, 600, number: 42), base]
         #expect(!refused(overlay, 200, 200, clickThrough: [42]))
         #expect(refused(overlay, 200, 200))
@@ -275,7 +275,7 @@ import Testing
     }
 
     /// The blocker is the first window under the point, including
-    /// OpenSkydive's own pill, and a window without an owner name still reads.
+    /// Naga Codex's own pill, and a window without an owner name still reads.
     @Test func offTargetNamesTheFirstWindowUnderThePoint() {
         let info = [row(600, layer: 3, 150, 150, 100, 80, name: "Slack"), row(601, layer: 0, 120, 120, 300, 200, name: "Mail"),
                     row(602, layer: 0, 400, 380, 50, 50), row(500, layer: 0, 100, 100, 400, 300, name: "FixtureApp")]
@@ -285,7 +285,7 @@ import Testing
         }
         #expect(blocker(200, 200) == "Slack")  // Slack's panel is above Mail
         #expect(blocker(300, 300) == "Mail")
-        #expect(blocker(200, 200, pill: [CGRect(x: 190, y: 190, width: 20, height: 20)]) == "OpenSkydive")
+        #expect(blocker(200, 200, pill: [CGRect(x: 190, y: 190, width: 20, height: 20)]) == "Naga Codex")
         #expect(blocker(410, 390) == nil)  // a window with no owner name
         for owner in [nil, ""] as [String?] {
             let msg = Executor.offTarget(app: "FixtureApp", blocker: StackedWindow(x: 0, y: 0, w: 1, h: 1, isTarget: false, owner: owner))

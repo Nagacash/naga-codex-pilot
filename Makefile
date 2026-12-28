@@ -1,4 +1,4 @@
-# OpenSkydive: one-word entry points. Everything stays inside this folder (.venv, app/build).
+# Naga Codex: one-word entry points. Everything stays inside this folder (.venv, app/build).
 PY := .venv/bin/python
 CLI := $(PY) -m openskydive.cli
 ifeq ($(OS),Windows_NT)
@@ -10,15 +10,15 @@ endif
 .PHONY: app app-debug app-stable brain-only open brain doctor demo dmg dmg-check desktop test test-python test-swift clean help
 
 help:
-	@echo "make app         Python brain + OpenSkydive.app in one go (scripts/install.sh)"
+	@echo "make app         Python brain + NagaCodex.app in one go (scripts/install.sh)"
 	@echo "make app-debug   same, with a faster debug build of the app"
 	@echo "make app-stable  same, signed with a local identity so rebuilds keep macOS permissions"
-	@echo "make open        open app/build/OpenSkydive.app"
+	@echo "make open        open app/build/NagaCodex.app"
 	@echo "make doctor      check permissions, keys and models, with fixes in plain words"
 	@echo "make demo        safe dry run in the terminal with the scripted demo model (no key)"
 	@echo "make brain       run the brain on ws://127.0.0.1:8765 (the app starts one by itself)"
 	@echo "make desktop     run the Windows/Linux desktop task window (Cargo required)"
-	@echo "make dmg         dist/OpenSkydive.dmg with the brain inside (scripts/build_dmg.sh)"
+	@echo "make dmg         dist/NagaCodex.dmg with the brain inside (scripts/build_dmg.sh)"
 	@echo "make dmg-check   mount it and prove the app runs its bundled brain (scripts/check_dmg.sh)"
 	@echo "make test        Python tests and Swift tests"
 	@echo "make test-all    brain, macOS, Windows and Linux clients, protocol (clients/MONOREPO.md)"
@@ -41,7 +41,7 @@ brain-only:
 	scripts/install.sh --brain
 
 open:
-	open app/build/OpenSkydive.app
+	open app/build/NagaCodex.app
 
 $(PY):
 	scripts/install.sh --brain
@@ -135,7 +135,7 @@ check-linux:
 e2e-linux: venv
 	OPENSKYDIVE_PYTHON=$(abspath $(PY)) clients/linux/scripts/e2e.sh
 
-# Linux x86_64 only: builds .scratch/appimage/OpenSkydive-x86_64.AppImage. Never publishes.
+# Linux x86_64 only: builds .scratch/appimage/Naga Codex-x86_64.AppImage. Never publishes.
 appimage-linux:
 	clients/linux/packaging/build-appimage.sh
 

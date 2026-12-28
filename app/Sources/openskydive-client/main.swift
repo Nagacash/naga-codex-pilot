@@ -2,7 +2,7 @@ import AppKit
 import OpenSkydiveClient
 import OpenSkydiveCore
 
-// openskydive-client: headless OpenSkydive client. Same stack as the app, no menu-bar UI.
+// openskydive-client: headless Naga Codex client. Same stack as the app, no menu-bar UI.
 //
 //   openskydive-client connect [--brain URL] [--mode background|dry-run|drive|guide] [--target-app NAME] [--capture screen|app]
 //               [--confirmations on|off] [--fps 4] [--text "task"] [--overlay] [--drive-consent] [--once SECONDS]

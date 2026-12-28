@@ -1,6 +1,6 @@
 #!/bin/sh
-# Capture OpenSkydive UI screenshots into ../.scratch/ui/, each cropped to a
-# OpenSkydive-owned window (the demo stage or an app window), never the desktop.
+# Capture Naga Codex UI screenshots into ../.scratch/ui/, each cropped to a
+# Naga Codex-owned window (the demo stage or an app window), never the desktop.
 #
 #   scripts/ui-shots.sh [overlay|windows|all]
 #

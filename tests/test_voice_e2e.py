@@ -80,7 +80,7 @@ def test_noise_tags_are_not_a_request():
         "STOP!",
         "Stop, stop.",
         "please stop",
-        "OpenSkydive, stop.",
+        "Naga Codex, stop.",
         "stop it",
         "Cancel.",
         "never mind",
@@ -325,7 +325,7 @@ def test_noise_starts_nothing_and_the_session_still_answers(name, offline, whisp
 
 def test_a_very_fast_speaker_does_not_crash_the_session(offline, whisper, monkeypatch):  # noqa: F811
     """Check 5: whisper mishears a 480 wpm request; it is planned like any
-    other request (push to talk is addressed to OpenSkydive) and nothing breaks."""
+    other request (push to talk is addressed to Naga Codex) and nothing breaks."""
     whisper.text = RECORDED["en_fast"]
 
     async def body(c, created, planner):

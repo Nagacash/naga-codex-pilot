@@ -168,7 +168,7 @@ struct PermissionsArt: View {
     }
 }
 
-/// You speak (wave), OpenSkydive answers in writing (the card).
+/// You speak (wave), Naga Codex answers in writing (the card).
 struct VoiceArt: View {
     var body: some View {
         ZStack {

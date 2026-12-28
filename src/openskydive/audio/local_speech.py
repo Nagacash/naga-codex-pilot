@@ -6,7 +6,7 @@ A model is fetched once with `openskydive speech-model install <spec>`, pinned t
 one revision and checked against the hashes below. After that nothing leaves
 the machine to transcribe.
 
-Needs the `local-stt` extra (onnx-asr, onnxruntime, numpy). OpenSkydive.dmg's
+Needs the `local-stt` extra (onnx-asr, onnxruntime, numpy). NagaCodex.dmg's
 brain ships with it (hashed in scripts/brain-lock.txt) and install.sh adds it
 on Python 3.12 or 3.13. Nothing installs Python packages at runtime: only
 the model files are downloaded, each checked against its SHA-256.
@@ -35,7 +35,7 @@ CHUNK = 1 << 20
 
 
 UNSUPPORTED = (
-    "On-device speech needs Python 3.12 or 3.13; OpenSkydive runs on "
+    "On-device speech needs Python 3.12 or 3.13; Naga Codex runs on "
     f"{sys.version_info[0]}.{sys.version_info[1]} here. Install Python 3.12 or 3.13, recreate the project virtual environment, "
     'then install the local-stt extra with: python -m pip install -e ".[local-stt]"'
 )
@@ -180,7 +180,7 @@ def models_root() -> Path:
     if root:
         return Path(root).expanduser()
     if sys.platform == "darwin":
-        return Path.home() / "Library/Application Support/OpenSkydive/models"
+        return Path.home() / "Library/Application Support/NagaCodex/models"
     return Path.home() / ".openskydive/models"
 
 

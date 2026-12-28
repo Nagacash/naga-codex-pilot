@@ -3,7 +3,7 @@
 Calls a Gemini computer-use model (default `gemini-4-neon`) with the native
 `computerUse` tool enabled for `ENVIRONMENT_DESKTOP`, maps the model's
 normalized 0-999 grid coordinates into screenshot pixel space, and streams
-OpenSkydive line commands as each action arrives.
+Naga Codex line commands as each action arrives.
 
 Unknown or unsupported actions (and blocked/unconfirmed safety decisions)
 become `say "..."` lines and are never silently dropped.
@@ -156,7 +156,7 @@ def action_to_lines(
     height: int,
     require_confirmation_blocks: bool = True,
 ) -> list[str]:
-    """Convert one Gemini Computer Use function call into OpenSkydive command lines.
+    """Convert one Gemini Computer Use function call into Naga Codex command lines.
 
     Every returned line conforms to the command grammar and parses
     cleanly with `openskydive.commands.parse_line(..., width=width, height=height)`.

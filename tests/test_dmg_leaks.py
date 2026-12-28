@@ -23,9 +23,9 @@ def test_leak_check_ignores_third_party_wheels_but_not_our_files(tmp_path):
     _put(tmp_path, f"{SP}/cryptography-51.dist-info/sboms/x.json", runner_home)
     _put(tmp_path, f"{SP}/openskydive/cli.py", runner_home)
     _put(tmp_path, f"{SP}/openskydive-0.1.0.dist-info/RECORD", runner_home)
-    _put(tmp_path, "Contents/MacOS/OpenSkydive", runner_home)
+    _put(tmp_path, "Contents/MacOS/NagaCodex", runner_home)
     assert set(dmg_brain.leaks(tmp_path, needle)) == {
-        "Contents/MacOS/OpenSkydive",
+        "Contents/MacOS/NagaCodex",
         f"{SP}/openskydive-0.1.0.dist-info/RECORD",
         f"{SP}/openskydive/cli.py",
     }

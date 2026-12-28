@@ -60,7 +60,7 @@ public struct AppReadinessRecord: Codable, Equatable, Sendable {
     }
 
     public static func statusURL(home: URL = FileManager.default.homeDirectoryForCurrentUser) -> URL {
-        home.appendingPathComponent("Library/Application Support/OpenSkydive/readiness.json")
+        home.appendingPathComponent("Library/Application Support/NagaCodex/readiness.json")
     }
 
     /// Writes only the current user's status file with private permissions.

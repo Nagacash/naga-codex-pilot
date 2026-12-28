@@ -78,6 +78,7 @@ def _key_vendor(spec: str) -> str | None:
         "claudecode",
         "claude-code",
         "claude-plan",
+        "punani",
     }:
         return None
     if vendor == "structured":
@@ -272,10 +273,10 @@ KEY_ENV_FOR = {
     "vercel": "AI_GATEWAY_API_KEY",
 }
 
-# OpenSkydive.app: provider names in Settings -> brain vendor. Keys live in the
-# login Keychain (service ai.openskydive.app, account = env var name) and reach
+# NagaCodex.app: provider names in Settings -> brain vendor. Keys live in the
+# login Keychain (service cloud.nagacodex.app, account = env var name) and reach
 # only the brain the app starts, as that process's environment.
-APP_ID = "ai.openskydive.app"
+APP_ID = "cloud.nagacodex.app"
 APP_PROVIDERS = {
     "openrouter": "openrouter",
     "openai": "openai",
@@ -287,7 +288,7 @@ APP_PROVIDERS = {
     "local": "ollama",
     "demo": "fake",
 }
-# Set by OpenSkydive.app on the brain it starts: the key env var names it supplied
+# Set by NagaCodex.app on the brain it starts: the key env var names it supplied
 # from the Keychain (names only, never values). Present = the app started us.
 APP_KEYS_ENV = "OPENSKYDIVE_APP_KEYS"
 
@@ -306,7 +307,7 @@ def _run_quiet(argv: list[str]):
 
 
 def app_selection(run=_run_quiet) -> tuple[str | None, bool | None]:
-    """(provider picked in OpenSkydive.app, is its key saved in the Keychain).
+    """(provider picked in NagaCodex.app, is its key saved in the Keychain).
 
     Reads the app's settings and asks the Keychain whether an item exists
     (`security find-generic-password` without -g/-w: attributes only, the key
@@ -338,19 +339,19 @@ def selected_key_report(cfg: Config, app_provider: str | None, app_key_saved: bo
     if app_provider:
         account = KEY_ENV_FOR.get(APP_PROVIDERS.get(app_provider.lower(), ""))
         if account is None:
-            lines.append(f"OpenSkydive.app uses {app_provider}, which needs no key.")
+            lines.append(f"NagaCodex.app uses {app_provider}, which needs no key.")
         elif app_key_saved:
             lines.append(
-                f"OpenSkydive.app uses {app_provider}. Its key {account} is saved in the Keychain and goes "
+                f"NagaCodex.app uses {app_provider}. Its key {account} is saved in the Keychain and goes "
                 "only to the brain the app starts. A brain you start here reads this terminal instead."
             )
         elif app_key_saved is False:
             lines.append(
-                f"OpenSkydive.app uses {app_provider}, but no {account} is saved in the app yet. "
-                "Paste it in OpenSkydive > Settings > Models."
+                f"NagaCodex.app uses {app_provider}, but no {account} is saved in the app yet. "
+                "Paste it in Naga Codex > Settings > Models."
             )
         else:
-            lines.append(f"OpenSkydive.app uses {app_provider}; could not check the Keychain for {account}.")
+            lines.append(f"NagaCodex.app uses {app_provider}; could not check the Keychain for {account}.")
     return lines
 
 
@@ -358,12 +359,12 @@ PERM_PANES = {
     "Screen Recording": (
         "Privacy_ScreenCapture",
         "Screen & System Audio Recording",
-        "OpenSkydive cannot see the screen, so the model gets no frames.",
+        "Naga Codex cannot see the screen, so the model gets no frames.",
     ),
     "Accessibility": (
         "Privacy_Accessibility",
         "Accessibility",
-        "OpenSkydive cannot press buttons or type in live mode.",
+        "Naga Codex cannot press buttons or type in live mode.",
     ),
     "Input Monitoring": (
         "Privacy_ListenEvent",
@@ -424,7 +425,7 @@ def doctor_fixes(
             "No model is reachable: no API key in the environment and no local server running. Pick one: "
             "export OPENROUTER_API_KEY=... (one key, many models), start Ollama (ollama serve), or "
             "use your ChatGPT plan: install the Codex CLI, run codex login, then --provider chatgpt:. "
-            "Using the app instead? Paste the key in OpenSkydive.app > Settings > Models; the app hands it "
+            "Using the app instead? Paste the key in NagaCodex.app > Settings > Models; the app hands it "
             "only to the brain it starts, not to this terminal. To try it with no model at all: "
             "openskydive run --provider fake:demo --text hi"
         )
@@ -458,7 +459,7 @@ def doctor_notes(cfg: Config) -> list[str]:
     notes = []
     if not _vendor_has_key(cfg, cfg.decider):
         notes.append(
-            f"The safety checker {cfg.decider} has no key, so OpenSkydive uses the offline 'local' checker. "
+            f"The safety checker {cfg.decider} has no key, so Naga Codex uses the offline 'local' checker. "
             "That works; set OPENAI_API_KEY for a smarter one."
         )
     return notes
@@ -549,7 +550,7 @@ def chatgpt_plan_check(cfg: Config, find=None, status=None) -> tuple[str, str | 
         if issue := chatgpt.ownership_issue():
             return "Codex CLI not found (ownership checks unavailable)", issue if selected else None
         return (
-            "Codex CLI not found (optional: lets OpenSkydive use your ChatGPT plan, provider chatgpt:)",
+            "Codex CLI not found (optional: lets Naga Codex use your ChatGPT plan, provider chatgpt:)",
             chatgpt.INSTALL_HINT if selected else None,
         )
     state = (status or chatgpt.login_status)(codex)
@@ -628,7 +629,7 @@ def cmd_doctor(args) -> int:
     if sys.platform == "win32":
         how = "start with openskydive serve"
     else:
-        how = "OpenSkydive.app starts one by itself; by hand: openskydive serve"
+        how = "NagaCodex.app starts one by itself; by hand: openskydive serve"
     print("Brain on 127.0.0.1:8765: " + ("running" if brain_up else f"not running ({how})"))
     if args.ping:
         print("\nPing (tiny text request, a fraction of a cent each):")
@@ -1154,11 +1155,11 @@ def cmd_models(args) -> int:
         f"(catalog from {cat.date}, {cat.source})"
     )
     for m in models:
-        mark = "  tested with OpenSkydive" if m.tested else ""
+        mark = "  tested with Naga Codex" if m.tested else ""
         caps = ",".join(c for c, on in (("images", m.vision), ("tools", m.tools)) if on) or "-"
         print(f"  {cat.vendor}:{m.id:<48} {caps:<13}{mark}")
     if not args.vision or not args.tools:
-        print(f"OpenSkydive needs both: openskydive models --provider {cat.vendor} --vision --tools")
+        print(f"Naga Codex needs both: openskydive models --provider {cat.vendor} --vision --tools")
     return 0
 
 
@@ -1388,19 +1389,19 @@ def serve_notes(cfg: Config) -> list[str]:
         env = KEY_ENV_FOR.get(key_vendor or "", f"a {key_vendor} key")
         if from_app is not None:
             notes.append(
-                f"model {cfg.provider} needs {env}, which is not saved in OpenSkydive.app: tasks will fail "
+                f"model {cfg.provider} needs {env}, which is not saved in NagaCodex.app: tasks will fail "
                 "until you paste it in Settings > Models or pick another model"
             )
         else:
             notes.append(
                 f"model {cfg.provider} needs {env}, which is not set: tasks will fail until you export "
                 f"{env}=... before starting this brain, or pick another model. Keys saved in "
-                "OpenSkydive.app reach only the brain the app starts"
+                "NagaCodex.app reach only the brain the app starts"
             )
     elif key_vendor is not None:
         src = cfg.api_key_source(key_vendor)
         supplied = set(filter(None, (from_app or "").split(",")))
-        where = "from OpenSkydive.app (Keychain)" if src in supplied else "from this environment"
+        where = "from NagaCodex.app (Keychain)" if src in supplied else "from this environment"
         notes.append(f"model {cfg.provider} uses {src}, {where}")
     from .audio.stt import LOCAL_VENDOR, LocalURLError, language_name, loopback_url
 
@@ -1436,7 +1437,7 @@ def interpreter_line(executable: str | None = None, prefix: str | None = None, b
     base_prefix = base_prefix or sys.base_prefix
     p = Path(prefix)
     if p.name == "python" and p.parent.name == "brain" and (p.parent / "manifest.json").exists():
-        origin = "bundled in OpenSkydive.app"
+        origin = "bundled in NagaCodex.app"
     elif prefix != base_prefix:
         origin = f"venv {prefix}"
     else:
@@ -1445,7 +1446,7 @@ def interpreter_line(executable: str | None = None, prefix: str | None = None, b
 
 
 def exit_with_app(stdin=None) -> None:
-    """OpenSkydive.app keeps our stdin open; when the app goes away (even a crash
+    """NagaCodex.app keeps our stdin open; when the app goes away (even a crash
     or force quit) stdin closes and the brain it started exits with it, so a
     stale brain with old keys never outlives the app."""
     import signal

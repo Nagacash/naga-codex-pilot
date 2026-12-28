@@ -81,7 +81,7 @@ def test_default_model_location_and_missing_optional_runtime(monkeypatch, tmp_pa
     monkeypatch.delenv("OPENSKYDIVE_MODELS_DIR", raising=False)
     monkeypatch.setattr(speech.Path, "home", lambda: tmp_path)
     monkeypatch.setattr(speech.sys, "platform", "darwin")
-    assert speech.models_root() == tmp_path / "Library/Application Support/OpenSkydive/models"
+    assert speech.models_root() == tmp_path / "Library/Application Support/NagaCodex/models"
     monkeypatch.setattr(
         speech.importlib.metadata,
         "distribution",

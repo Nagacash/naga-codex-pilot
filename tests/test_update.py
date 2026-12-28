@@ -61,7 +61,7 @@ def test_newer_release_found(gh, feed_dir, key):
     assert out["status"] == "available"
     assert out["version"] == "0.3.0" and out["tag"] == "v0.3.0"
     assert out["asset"] == {
-        "name": "OpenSkydive-macOS.dmg",
+        "name": "NagaCodex-macOS.dmg",
         "size": len(DMG),
         "sha256": hashlib.sha256(DMG).hexdigest(),
         "team_id": "ABCDE12345",
@@ -132,7 +132,7 @@ def test_tampered_manifest_refused(gh, feed_dir, key):
     d = release(feed_dir, "0.3.0", priv)
     m = (d / "openskydive-update.json").read_bytes()
     (d / "openskydive-update.json").write_bytes(m.replace(hashlib.sha256(DMG).hexdigest().encode(), b"0" * 64))
-    with pytest.raises(UpdateError, match="not signed by OpenSkydive"):
+    with pytest.raises(UpdateError, match="not signed by Naga Codex"):
         update.check("0.2.0", "macos-arm64", feed(gh, keys))
 
 
@@ -142,7 +142,7 @@ def test_wrong_key_refused(gh, feed_dir, key, tmp_path):
     other = tmp_path / "other.json"
     other.write_text(keys_json(other_pub))
     release(feed_dir, "0.3.0", priv)
-    with pytest.raises(UpdateError, match="not signed by OpenSkydive"):
+    with pytest.raises(UpdateError, match="not signed by Naga Codex"):
         update.check("0.2.0", "macos-arm64", feed(gh, other))
 
 
@@ -216,20 +216,20 @@ def test_download_verifies_and_writes_only_into_folder(gh, feed_dir, key, tmp_pa
     seen = []
     out = update.download("0.2.0", out_dir, "macos-arm64", feed(gh, keys), progress=lambda g, t: seen.append(g))
     assert out["status"] == "downloaded"
-    assert Path(out["path"]) == out_dir / "OpenSkydive-macOS.dmg"
+    assert Path(out["path"]) == out_dir / "NagaCodex-macOS.dmg"
     assert Path(out["path"]).read_bytes() == DMG
     assert seen[-1] == len(DMG)
     if os.name == "posix":
         assert oct(out_dir.stat().st_mode & 0o777) == "0o700"
     new = set(tmp_path.rglob("*")) - before
     assert all(p == out_dir.parent or out_dir in p.parents or p == out_dir for p in new), new
-    assert sorted(p.name for p in out_dir.iterdir()) == ["OpenSkydive-macOS.dmg"]
+    assert sorted(p.name for p in out_dir.iterdir()) == ["NagaCodex-macOS.dmg"]
 
 
 def test_sha256_mismatch_refused_and_deleted(gh, feed_dir, key, tmp_path):
     priv, keys = key
     d = release(feed_dir, "0.3.0", priv)
-    (d / "OpenSkydive-macOS.dmg").write_bytes(b"X" * len(DMG))  # same size, other bytes
+    (d / "NagaCodex-macOS.dmg").write_bytes(b"X" * len(DMG))  # same size, other bytes
     out_dir = tmp_path / "dl"
     with pytest.raises(UpdateError, match="SHA-256"):
         update.download("0.2.0", out_dir, "macos-arm64", feed(gh, keys))
@@ -239,7 +239,7 @@ def test_sha256_mismatch_refused_and_deleted(gh, feed_dir, key, tmp_path):
 def test_size_over_cap_refused_and_deleted(gh, feed_dir, key, tmp_path):
     priv, keys = key
     d = release(feed_dir, "0.3.0", priv)
-    (d / "OpenSkydive-macOS.dmg").write_bytes(DMG + b"more")
+    (d / "NagaCodex-macOS.dmg").write_bytes(DMG + b"more")
     out_dir = tmp_path / "dl"
     with pytest.raises(UpdateError, match="larger than the signed manifest"):
         update.download("0.2.0", out_dir, "macos-arm64", feed(gh, keys))
@@ -249,7 +249,7 @@ def test_size_over_cap_refused_and_deleted(gh, feed_dir, key, tmp_path):
 def test_short_download_refused(gh, feed_dir, key, tmp_path):
     priv, keys = key
     d = release(feed_dir, "0.3.0", priv)
-    (d / "OpenSkydive-macOS.dmg").write_bytes(DMG[:-10])
+    (d / "NagaCodex-macOS.dmg").write_bytes(DMG[:-10])
     with pytest.raises(UpdateError, match="stopped early"):
         update.download("0.2.0", tmp_path / "dl", "macos-arm64", feed(gh, keys))
 
@@ -257,10 +257,10 @@ def test_short_download_refused(gh, feed_dir, key, tmp_path):
 def test_redirect_to_foreign_host_refused(gh, feed_dir, key, tmp_path):
     priv, keys = key
     release(feed_dir, "0.3.0", priv)
-    gh.redirects["OpenSkydive-macOS.dmg"] = "http://127.0.0.2:9/evil.dmg"
+    gh.redirects["NagaCodex-macOS.dmg"] = "http://127.0.0.2:9/evil.dmg"
     with pytest.raises(UpdateError, match="Refused a download from http://127.0.0.2:9"):
         update.download("0.2.0", tmp_path / "dl", "macos-arm64", feed(gh, keys))
-    gh.redirects["OpenSkydive-macOS.dmg"] = "https://evil.example.com/x.dmg"
+    gh.redirects["NagaCodex-macOS.dmg"] = "https://evil.example.com/x.dmg"
     with pytest.raises(UpdateError, match="evil.example.com"):
         update.download("0.2.0", tmp_path / "dl", "macos-arm64", feed(gh, keys))
     assert list((tmp_path / "dl").iterdir()) == []
@@ -270,7 +270,7 @@ def test_redirect_within_allowed_host_followed(gh, feed_dir, key, tmp_path):
     priv, keys = key
     d = release(feed_dir, "0.3.0", priv)
     (d / "moved.dmg").write_bytes(DMG)
-    gh.redirects["OpenSkydive-macOS.dmg"] = f"{gh.base}/{update.FEED_REPO}/releases/download/v0.3.0/moved.dmg"
+    gh.redirects["NagaCodex-macOS.dmg"] = f"{gh.base}/{update.FEED_REPO}/releases/download/v0.3.0/moved.dmg"
     assert update.download("0.2.0", tmp_path / "dl", "macos-arm64", feed(gh, keys))["status"] == "downloaded"
 
 
@@ -292,7 +292,7 @@ def test_requests_carry_no_cookies_auth_or_body(gh, feed_dir, key, tmp_path, mon
     for method, _path, headers, body in gh.requests:
         assert method == "GET" and body == 0
         assert {h.lower() for h in headers} == {"host", "accept", "user-agent"}, headers
-        assert headers["User-Agent"] == "OpenSkydive-update-check"
+        assert headers["User-Agent"] == "NagaCodex-update-check"
     assert gh.requests[0][1] == f"/api/repos/{update.FEED_REPO}/releases?per_page=20"
 
 

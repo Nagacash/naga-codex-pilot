@@ -15,7 +15,7 @@ DEMO_SCRIPT = (
     'say "This is a dry run. I plan every click and key, and post nothing."\n'
     "move 640 360\n"
     "click 640 360\n"
-    'type "hello from OpenSkydive"\n'
+    'type "hello from Naga Codex"\n'
     'done "dry run finished, nothing was sent to your apps"\n'
 )
 SCRIPTS = {"demo": DEMO_SCRIPT}

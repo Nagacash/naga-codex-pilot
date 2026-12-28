@@ -1,5 +1,5 @@
 #!/bin/sh
-# Build OpenSkydive.app and FixtureApp.app into app/build/.
+# Build NagaCodex.app and FixtureApp.app into app/build/.
 #
 #   scripts/bundle.sh                  release build, ad-hoc signature
 #   OPENSKYDIVE_CONFIG=debug scripts/bundle.sh debug build (faster, smaller disk use)
@@ -76,7 +76,7 @@ make_app() {
 }
 
 mkdir -p "$OUT"
-make_app "OpenSkydive" OpenSkydiveApp Resources/OpenSkydive-Info.plist Resources/OpenSkydive.entitlements Resources/AppIcon.icns
+make_app "NagaCodex" OpenSkydiveApp Resources/OpenSkydive-Info.plist Resources/OpenSkydive.entitlements Resources/AppIcon.icns
 make_app "FixtureApp" FixtureApp Resources/FixtureApp-Info.plist Resources/FixtureApp.entitlements
 # Headless client next to the apps, same signature.
 cp "$BIN/openskydive-client" "$OUT/openskydive-client"
@@ -86,8 +86,8 @@ else
   codesign --force --options runtime --sign - "$OUT/openskydive-client"
 fi
 
-plutil -lint "$OUT/OpenSkydive.app/Contents/Info.plist" "$OUT/FixtureApp.app/Contents/Info.plist" >/dev/null
-echo "==> done: $OUT/OpenSkydive.app $OUT/FixtureApp.app $OUT/openskydive-client"
+plutil -lint "$OUT/NagaCodex.app/Contents/Info.plist" "$OUT/FixtureApp.app/Contents/Info.plist" >/dev/null
+echo "==> done: $OUT/NagaCodex.app $OUT/FixtureApp.app $OUT/openskydive-client"
 if [ -z "$SIGN_ID" ]; then
   echo "    ad-hoc signed; set OPENSKYDIVE_SIGN_ID to sign with a Developer ID (then notarize with xcrun notarytool)"
   echo "    rebuilding drops macOS permissions; OPENSKYDIVE_LOCAL_SIGN=1 (make app-stable) keeps them"

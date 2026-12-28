@@ -1,6 +1,6 @@
 import Foundation
 
-/// What OpenSkydive tells people about the data it sends, and to whom. Pure, so
+/// What Naga Codex tells people about the data it sends, and to whom. Pure, so
 /// the wording is tested and the same in onboarding, the popover and the
 /// menu bar.
 public enum Disclosure {
@@ -15,6 +15,7 @@ public enum Disclosure {
         case "gemini", "gemini-live", "gemini-computer-use": return "Google"
         case "gemini-decision": return "Google"
         case "typesafe": return "TypeSafe"
+        case "punani": return "the model provider set up in Punani"
         case "deepseek": return "DeepSeek"
         case "dashscope", "qwen", "qwen-omni": return "Alibaba Cloud"
         default: return nil
@@ -89,7 +90,7 @@ public enum Disclosure {
         return "\(company) (\(routed) model)"
     }
 
-    /// Who receives data while OpenSkydive runs: the planner's company (with the
+    /// Who receives data while Naga Codex runs: the planner's company (with the
     /// model's company when a router forwards it), the Live model's (pass it
     /// only while Live is on), and OpenAI when its key is saved
     /// (push-to-talk speech-to-text and the safety check).
@@ -168,13 +169,13 @@ public enum Disclosure {
     public static func firstRun(recipients: [String], voiceLocal: Bool = false, memoryOn: Bool = false,
                                 textOnlyDecider: String? = nil) -> String {
         guard !recipients.isEmpty else {
-            let base = "OpenSkydive reads your screen, your voice and the text of the app you are using on this Mac only, while it is running."
+            let base = "Naga Codex reads your screen, your voice and the text of the app you are using on this Mac only, while it is running."
             let withMemory = memoryOn ? base + " " + memoryLocal : base
             return textOnlyDecider.map { withMemory + " Safety-check text and app context go to \($0); no screenshots or audio go there." } ?? withMemory
         }
         let base = voiceLocal
-            ? "OpenSkydive sends your screen and the text of the app you are using to \(list(recipients)), while it is running. Your voice stays on this Mac."
-            : "OpenSkydive sends your screen, your voice and the text of the app you are using to \(list(recipients)), while it is running."
+            ? "Naga Codex sends your screen and the text of the app you are using to \(list(recipients)), while it is running. Your voice stays on this Mac."
+            : "Naga Codex sends your screen, your voice and the text of the app you are using to \(list(recipients)), while it is running."
         let withMemory = memoryOn ? base + " " + memorySent : base
         return textOnlyDecider.map { withMemory + " Safety-check text and app context also go to \($0); no screenshots or audio go there." } ?? withMemory
     }
@@ -251,7 +252,7 @@ public enum Disclosure {
     /// The line under it, next to the Private mode link.
     public static let privateModeHint = "Private mode sends only the windows of one app you pick."
 
-    /// The menu-bar line. While OpenSkydive works on something (a task, push to
+    /// The menu-bar line. While Naga Codex works on something (a task, push to
     /// talk, Live): "Screen → OpenAI", "Safari → OpenAI, Google". While idle
     /// frames stay with the brain on this Mac until you ask: "Shared with
     /// OpenAI when you ask".

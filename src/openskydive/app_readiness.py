@@ -7,7 +7,7 @@ import re
 from datetime import datetime, timezone
 from pathlib import Path
 
-STATUS_FILE = Path("Library/Application Support/OpenSkydive/readiness.json")
+STATUS_FILE = Path("Library/Application Support/NagaCodex/readiness.json")
 _SAFE_LABEL = re.compile(r"[A-Za-z0-9 ._+-]{1,64}")
 _MICROPHONE = {"allowed", "not-asked", "denied", "restricted", "unknown"}
 _MODEL_SETUP = {"ready", "attention", "checking"}
@@ -80,8 +80,8 @@ def _age(checked_at: str, now: datetime | None = None) -> str:
 
 def report(status: dict | None) -> tuple[list[str], list[str]]:
     if status is None:
-        return ["OpenSkydive.app readiness: no status recorded yet."], [
-            "Open OpenSkydive.app once. Its Readiness pane records app-specific permissions for this doctor check."
+        return ["NagaCodex.app readiness: no status recorded yet."], [
+            "Open NagaCodex.app once. Its Readiness pane records app-specific permissions for this doctor check."
         ]
 
     frame_time = status.get("screen_frame_at")
@@ -101,7 +101,7 @@ def report(status: dict | None) -> tuple[list[str], list[str]]:
         frame_recent = _age_seconds(status["checked_at"]) <= 5
     screen_ok = status["screen_recording"] or frame_recent
     shortcut = status.get("talk_shortcut_registered")
-    lines = [f"OpenSkydive.app readiness (checked {_age(status['checked_at'])}, version {status['app_version']}):"]
+    lines = [f"NagaCodex.app readiness (checked {_age(status['checked_at'])}, version {status['app_version']}):"]
     lines.append(f"  {'Screen Recording':<20} {'ok' if screen_ok else 'MISSING'}")
     frame_label = (
         "recent frame received"
@@ -122,28 +122,28 @@ def report(status: dict | None) -> tuple[list[str], list[str]]:
     fixes = []
     if not screen_ok:
         fixes.append(
-            "Open System Settings > Privacy & Security > Screen Recording, allow OpenSkydive.app, then quit and reopen the app."
+            "Open System Settings > Privacy & Security > Screen Recording, allow NagaCodex.app, then quit and reopen the app."
         )
     if status["brain"] == "connected" and not frame_recent:
         fixes.append(
-            "OpenSkydive.app is connected but no recent screen frame was recorded. Check Screen Recording access, then refresh Readiness or reconnect."
+            "NagaCodex.app is connected but no recent screen frame was recorded. Check Screen Recording access, then refresh Readiness or reconnect."
         )
     if not status["accessibility"]:
         fixes.append(
-            "Open System Settings > Privacy & Security > Accessibility, allow OpenSkydive.app, then quit and reopen the app."
+            "Open System Settings > Privacy & Security > Accessibility, allow NagaCodex.app, then quit and reopen the app."
         )
     if status["microphone"] == "denied":
-        fixes.append("Allow microphone access for OpenSkydive.app in System Settings, or use typed requests.")
+        fixes.append("Allow microphone access for NagaCodex.app in System Settings, or use typed requests.")
     if status["microphone"] == "restricted":
         fixes.append("Microphone access is restricted by macOS policy; use typed requests or change that policy.")
     if shortcut is False:
-        fixes.append("Choose a different talk shortcut in OpenSkydive.app > Settings > Shortcuts.")
+        fixes.append("Choose a different talk shortcut in NagaCodex.app > Settings > Shortcuts.")
     if model == "attention":
-        fixes.append("Complete the selected provider setup in OpenSkydive.app > Settings > Models.")
+        fixes.append("Complete the selected provider setup in NagaCodex.app > Settings > Models.")
     if not status["disclosure_accepted"]:
-        fixes.append("Review and accept the current data-sharing disclosure in OpenSkydive.app before connecting.")
+        fixes.append("Review and accept the current data-sharing disclosure in NagaCodex.app before connecting.")
     if status["brain"] == "unreachable":
-        fixes.append("Reconnect OpenSkydive.app to its configured local brain from the app.")
+        fixes.append("Reconnect NagaCodex.app to its configured local brain from the app.")
     return lines, fixes
 
 

@@ -1,4 +1,6 @@
-<p align="center"><img src="assets/naga-codex-pilot.svg" alt="Naga Codex Pilot" width="820"></p>
+<p align="center"><img src="assets/naga-cobra.png" alt="Naga Codex cobra logo" width="220"></p>
+
+<h1 align="center">Naga Codex Pilot</h1>
 
 <p align="center">
   <img alt="macOS 14+" src="https://img.shields.io/badge/macOS-14%2B-000?logo=apple">
@@ -12,8 +14,8 @@
 Naga Codex Pilot is a desktop agent. Tell it what you want by voice or text; it watches the
 screen and works the mouse and keyboard to do it.
 
-> **Status:** early. The rebrand is in progress, so the app, commands and folders still use
-> the `openskydive` names. No release has been published yet; build from source.
+> **Status:** early. The rebrand is in progress, so the command line and Python package still use
+> the `openskydive` name. No release has been published yet; build from source.
 
 ## Quick start
 

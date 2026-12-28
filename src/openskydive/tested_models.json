@@ -1,5 +1,5 @@
 {
-  "about": "Models that passed the OpenSkydive benchmark (item 395). openskydive models marks them 'tested with OpenSkydive'. Add an id only after it passes the benchmark.",
+  "about": "Models that passed the Naga Codex benchmark (item 395). openskydive models marks them 'tested with Naga Codex'. Add an id only after it passes the benchmark.",
   "updated": "2026-12-15",
   "models": {
     "openrouter": [],

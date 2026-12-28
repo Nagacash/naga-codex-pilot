@@ -4,8 +4,8 @@ import SwiftUI
 /// Transparent panel covering one screen at screen-saver level. Click-through
 /// everywhere except over a pill (stop, cancel, now): `OverlayController`
 /// turns mouse events on only while the pointer is over one. Never activates
-/// OpenSkydive. `sharingType = .none` keeps it out of ScreenCaptureKit unless the
-/// user lets the model see OpenSkydive.
+/// Naga Codex. `sharingType = .none` keeps it out of ScreenCaptureKit unless the
+/// user lets the model see Naga Codex.
 final class OverlayPanel: NSPanel {
     let displayID: CGDirectDisplayID
 
@@ -239,13 +239,13 @@ public final class OverlayController {
         drawing.hide()
     }
 
-    /// Let the model see OpenSkydive: include the overlay in screen capture.
+    /// Let the model see Naga Codex: include the overlay in screen capture.
     public func setVisibleToCapture(_ on: Bool) {
         visibleToCapture = on
         panels.forEach { $0.sharingType = on ? .readOnly : .none }
     }
 
-    /// True when the user lets the model see OpenSkydive: then anything on the
+    /// True when the user lets the model see Naga Codex: then anything on the
     /// pill can reach the model through a frame.
     public private(set) var visibleToCapture = false
 

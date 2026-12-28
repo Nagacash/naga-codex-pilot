@@ -36,6 +36,7 @@ VENDORS: dict[str, str] = {
     "claudecode": "claude_code",
     "claude-code": "claude_code",
     "claude-plan": "claude_code",
+    "punani": "punani",
     "fake": "fake",
 }
 
@@ -71,6 +72,7 @@ def get_provider(spec: str, config: Config | None = None) -> Provider:
         "claudecode",
         "claude-code",
         "claude-plan",
+        "punani",
     ):  # chatgpt: = Codex's default model
         raise ValueError(f"provider spec {spec!r} needs a model, e.g. {vendor}:<model>")
     try:

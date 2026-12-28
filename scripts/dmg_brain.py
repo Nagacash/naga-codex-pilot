@@ -1,4 +1,4 @@
-"""Build helper for OpenSkydive.dmg: the bundled brain, its signature, the notary plan.
+"""Build helper for NagaCodex.dmg: the bundled brain, its signature, the notary plan.
 
 Called by scripts/build_dmg.sh; each step is a subcommand so it can be run
 and tested on its own:
@@ -50,7 +50,7 @@ RUNTIME_URL = (
 
 LOCK = ROOT / "scripts" / "brain-lock.txt"  # every wheel the brain installs, by SHA-256
 INDEX_URL = "https://pypi.org/simple"
-BRAIN_DIR = "Contents/Resources/brain"  # inside OpenSkydive.app
+BRAIN_DIR = "Contents/Resources/brain"  # inside NagaCodex.app
 PY_REL = "python/bin/python3"  # inside BRAIN_DIR; BrainLaunch.swift uses the same path
 PY_MINOR = ".".join(RUNTIME["python"].split(".")[:2])
 
@@ -438,7 +438,7 @@ def is_third_party(rel: Path) -> bool:
     """A file of a third-party wheel in the bundled brain's site-packages.
     Upstream builds embed their own CI paths (in runner home directories,
     which is also this runner's home), so those files are not ours to check;
-    OpenSkydive's own package and metadata still are."""
+    Naga Codex's own package and metadata still are."""
     parts = rel.parts
     if "site-packages" not in parts:
         return False

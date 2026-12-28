@@ -4,7 +4,7 @@ import Foundation
 /// installed and signed in with (`claude auth login`). Pure logic here, so it
 /// is testable: where to look for `claude`, and how to read `claude auth status`.
 ///
-/// OpenSkydive never installs Claude Code and never opens its credential
+/// Naga Codex never installs Claude Code and never opens its credential
 /// files: it only runs the CLI. The status output is reduced to a category and
 /// thrown away. Folder and ownership rules are shared with ChatGPTPlan.
 public enum ClaudePlan {
@@ -12,7 +12,7 @@ public enum ClaudePlan {
     public static let providerName = "Claude plan"
 
     public static let explainer =
-        "Plans with your Claude subscription through the Claude Code CLI you signed in with. No API key; OpenSkydive only runs the CLI and never reads your Claude sign-in."
+        "Plans with your Claude subscription through the Claude Code CLI you signed in with. No API key; Naga Codex only runs the CLI and never reads your Claude sign-in."
 
     public enum SignIn: Equatable, Sendable {
         case unchecked, missing, claudeAccount, apiKey, signedOut, unknown

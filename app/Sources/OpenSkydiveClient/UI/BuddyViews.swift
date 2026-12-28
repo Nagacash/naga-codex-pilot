@@ -172,7 +172,7 @@ public struct LabelPill: View {
         .floatingSurface(Capsule(), material: .ultraThinMaterial)
         .fixedSize()
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("OpenSkydive, \(text)")
+        .accessibilityLabel("Naga Codex, \(text)")
     }
 
     @ViewBuilder var labelText: some View {
@@ -239,7 +239,7 @@ public struct ConfirmPill: View {
         .floatingSurface(Capsule(), material: .ultraThinMaterial)
         .fixedSize()
         .accessibilityElement(children: .contain)
-        .accessibilityLabel("OpenSkydive wants to \(summary.lowercased()) in \(secs) seconds")
+        .accessibilityLabel("Naga Codex wants to \(summary.lowercased()) in \(secs) seconds")
         .accessibilityAction(named: "Cancel", onCancel)
         .accessibilityAction(named: "Do it now", onApprove)
     }
