@@ -6,5 +6,5 @@
   <path d="M905 250 C 1090 250 1090 160 990 160 C 890 160 890 70 1060 70" fill="none" stroke="#2ee59d" stroke-width="22" stroke-linecap="round"/>
   <circle cx="1060" cy="70" r="24" fill="#2ee59d"/><circle cx="1068" cy="63" r="5" fill="#07130f"/>
   <text x="80" y="160" font-family="Helvetica,Arial,sans-serif" font-size="76" font-weight="700" fill="#f2fff9">Naga Codex Pilot</text>
-  <text x="82" y="212" font-family="Helvetica,Arial,sans-serif" font-size="28" fill="#8fd9bb">Sees your screen. Drives your mouse and keyboard. You stay in control.</text>
+  <text x="82" y="212" font-family="Helvetica,Arial,sans-serif" font-size="23" fill="#8fd9bb">Sees your screen. Drives your mouse and keyboard. You stay in control.</text>
 </svg>
