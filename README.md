@@ -11,11 +11,17 @@
 
 <p align="center"><a href="https://nagacodex.cloud">nagacodex.cloud</a></p>
 
-Naga Codex Pilot is a desktop agent. Tell it what you want by voice or text; it watches the
-screen and works the mouse and keyboard to do it.
+**Talk to your Mac and it gets things done.** Naga Codex Pilot is an open-source desktop agent. Tell it
+what you want by voice or text; it watches the screen and works the mouse and keyboard to do it, or
+draws on screen to show you how.
 
-> **Status:** early. The rebrand is in progress, so the command line and Python package still use
-> the `openskydive` name. No release has been published yet; build from source.
+- **Your model, your choice:** your Claude or ChatGPT plan, an API key, or a local model.
+- **Voice on your Mac:** download a speech model and your audio stays local.
+- **Four modes:** Dry-run (plan only), Guide (show me), Background (do it, pointer stays put), Drive.
+- **Stop any time:** press Esc twice.
+
+> **Status:** early preview, built in Hamburg. No signed release yet, so build from source. Expect rough
+> edges, and watch it while it works. The command line and Python package still use the `openskydive` name.
 
 ## Quick start
 
@@ -28,6 +34,15 @@ make doctor    # what is missing, in plain words
 make dmg       # disk image in dist/
 ```
 
+## First run
+
+1. Open `NagaCodex.app`. It adds a Dock icon and a menu-bar icon.
+2. Allow **Screen Recording**, **Accessibility** and the **Microphone** when macOS asks, then quit and reopen.
+3. Pick a model in Settings, Models.
+4. For on-device voice, open Settings, Voice and download a speech model.
+
+Ad-hoc signed builds lose these permissions after each rebuild.
+
 ## Bring your own model
 
 | You have | Use |
@@ -35,6 +50,7 @@ make dmg       # disk image in dist/
 | A ChatGPT plan | `chatgpt:` (your signed-in Codex CLI) |
 | A Claude plan | `claudecode:` (your signed-in Claude Code CLI) |
 | An API key | `openai:`, `anthropic:`, `gemini:`, `openrouter:`, `deepseek:` |
+| Punani | `punani:` (your signed-in [Punani](https://punani.agency/) CLI, with a model that reads images) |
 | A local model | `ollama:`, `lmstudio:`, `vllm:`, `rapid-mlx:` or any OpenAI-compatible server |
 
 ## How it works
