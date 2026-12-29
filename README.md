@@ -56,6 +56,10 @@ Guide mode draws on screen to show you where to click. `openskydive mcp` lets ot
 
 It can control your whole account, so try it on a spare Mac or a separate user account first.
 
+## Privacy
+
+See [PRIVACY.md](PRIVACY.md): what leaves your Mac, what is stored and how to delete it.
+
 ## Layout
 
 | Path | Contents |

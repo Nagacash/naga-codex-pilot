@@ -7,6 +7,7 @@ struct HistoryView: View {
     @ObservedObject var state: AppState
     @State var selection: String?
     @State var query = ""
+    @State private var confirmDelete = false
 
     var filtered: [TaskRecord] {
         Self.filter(state.tasks, matching: query)
@@ -40,6 +41,16 @@ struct HistoryView: View {
                 }
             }
             .searchable(text: $query, placement: .sidebar, prompt: "Search tasks")
+            .safeAreaInset(edge: .bottom) {
+                Button("Delete all history…", role: .destructive) { confirmDelete = true }
+                    .disabled(state.tasks.isEmpty)
+                    .padding(8)
+            }
+            .confirmationDialog("Delete all task history?", isPresented: $confirmDelete) {
+                Button("Delete", role: .destructive) { state.deleteHistory(); selection = nil }
+            } message: {
+                Text("Removes the list of past tasks from this Mac. This cannot be undone.")
+            }
             .navigationSplitViewColumnWidth(230)
         } detail: {
             if let t = Self.detailTask(from: state.tasks, matching: query, selection: selection) {

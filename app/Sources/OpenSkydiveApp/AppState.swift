@@ -298,6 +298,12 @@ final class AppState: ObservableObject {
     var hasRecentScreenFrame: Bool { hasRecentScreenFrame(at: Date()) }
     @Published var label: BuddyState = .idle
     @Published var tasks: [TaskRecord] = []
+
+    /// The user's right to erase: the list on screen and history.json.
+    func deleteHistory() {
+        tasks = []
+        HistoryStore.save(tasks)
+    }
     @Published var draft = ""
     @Published var listening = false
     @Published var live = false
