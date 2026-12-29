@@ -44,6 +44,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
         updateItem.target = updates
         updateItem.action = #selector(UpdateController.menuAction)
         appMenu.addItem(updateItem)
+        appMenu.addItem(withTitle: "Settings…", action: #selector(openSettingsWindow), keyEquivalent: ",")
         appMenu.addItem(.separator())
         appMenu.addItem(withTitle: "Quit Naga Codex", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         appItem.submenu = appMenu
@@ -119,8 +120,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
 
     /// Opening Naga Codex again (Dock, Finder, Spotlight) opens the command box,
     /// so it is reachable even when the menu-bar icon hides behind the notch.
+    /// Right-click on the Dock icon; macOS adds Quit below.
+    func applicationDockMenu(_ sender: NSApplication) -> NSMenu? {
+        let menu = NSMenu()
+        menu.addItem(withTitle: "Settings…", action: #selector(openSettingsWindow), keyEquivalent: "")
+        return menu
+    }
+
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
-        if !state.onboarded { show("onboarding") } else { openCommandBox() }
+        if let w = openWindow {
+            w.deminiaturize(nil)
+            w.makeKeyAndOrderFront(nil)
+        } else if !state.onboarded { show("onboarding") } else { openCommandBox() }
         return false
     }
 
@@ -289,6 +300,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
         updateItem.isEnabled = u.menuEnabled
     }
 
+    /// A Settings, History or setup window that is on screen or in the Dock.
+    private var openWindow: NSWindow? { windows.values.first { $0.isVisible || $0.isMiniaturized } }
+
     func show(_ name: String) {
         popover.performClose(nil)
         NSApp.activate(ignoringOtherApps: true)
@@ -349,28 +363,16 @@ enum AppWindows {
 
 /// Menu-bar icon: template outline, with an orange dot during tasks or microphone capture.
 enum StatusIcon {
+    /// The app's own icon (the cobra), with an orange dot while something is active.
     static func image(running: Bool) -> NSImage {
-        let size = NSSize(width: 18, height: 18)
-        let img = NSImage(size: size, flipped: true) { _ in
-            let k: CGFloat = 14 / 28
-            let p = NSBezierPath()
-            func pt(_ x: CGFloat, _ y: CGFloat) -> NSPoint { NSPoint(x: 2 + x * k, y: 2 + y * k) }
-            p.move(to: pt(3, 3))
-            p.line(to: pt(18.43, 7.34))
-            p.appendArc(withCenter: pt(16, 16), radius: 9 * k, startAngle: atan2(7.34 - 16, 18.43 - 16) * 180 / .pi,
-                        endAngle: atan2(18.43 - 16, 7.34 - 16) * 180 / .pi, clockwise: false)
-            p.close()
-            p.lineWidth = 1.4
-            NSColor.black.setStroke()
-            p.stroke()
+        NSImage(size: NSSize(width: 18, height: 18), flipped: false) { rect in
+            NSApplication.shared.applicationIconImage.draw(in: rect)
             if running {
                 NSColor(srgbRed: 1, green: 0.384, blue: 0.2, alpha: 1).setFill()
-                NSBezierPath(ovalIn: NSRect(x: 13, y: 13, width: 4, height: 4)).fill()
+                NSBezierPath(ovalIn: NSRect(x: 12, y: 0, width: 6, height: 6)).fill()
             }
             return true
         }
-        img.isTemplate = !running
-        return img
     }
 }
 
@@ -426,6 +428,6 @@ if let i = argv.firstIndex(of: "--render-onboarding"), i + 1 < argv.count {
 } else {
     let delegate = AppDelegate()
     app.delegate = delegate
-    app.setActivationPolicy(.accessory)
+    app.setActivationPolicy(.regular)  // a Dock icon: the menu-bar one can hide behind the notch
     withExtendedLifetime(delegate) { app.run() }
 }

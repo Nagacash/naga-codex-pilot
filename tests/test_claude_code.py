@@ -43,6 +43,7 @@ def test_argv_is_locked_down():
     assert "--tools" in argv and argv[argv.index("--tools") + 1] == ""
     assert "--strict-mcp-config" in argv and "--no-session-persistence" in argv
     assert argv[argv.index("--model") + 1] == "sonnet"
+    assert argv[argv.index("--setting-sources") + 1] == ""
 
 
 def test_user_message_has_image_block():

@@ -38,8 +38,10 @@ INSTALL_HINT = (
     "Naga Codex could not find a trusted Claude Code CLI. Install it yourself (see docs.claude.com/claude-code), "
     "run `claude auth login`, or set OPENSKYDIVE_CLAUDE_BIN to its absolute path."
 )
-# Nothing the model could use to act on the machine.
-LOCKDOWN_ARGS = ["--tools", "", "--strict-mcp-config", "--disable-slash-commands", "--no-session-persistence"]
+# Nothing the model could use to act on the machine. The user's own settings stay out too: their plugins and
+# hooks run on every call and can stall it.
+LOCKDOWN_ARGS = ["--tools", "", "--strict-mcp-config", "--disable-slash-commands", "--no-session-persistence",
+                 "--setting-sources", ""]
 _ENV_NAMES = {
     "PATH",
     "HOME",

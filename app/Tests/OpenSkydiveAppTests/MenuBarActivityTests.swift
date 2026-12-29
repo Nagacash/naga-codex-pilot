@@ -2,11 +2,11 @@ import OpenSkydiveClient
 import Testing
 @testable import OpenSkydiveApp
 
-@Test func connectedRestingLabelWithClosedMicShowsIdleTemplate() {
+@Test func connectedRestingLabelWithClosedMicShowsIdleIcon() {
     let activity = MenuBarActivity(label: BuddyState(label: "Listening"), microphoneOpen: false)
     #expect(activity.displayLabel == .idle)
     #expect(!activity.isActive)
-    #expect(StatusIcon.image(running: activity.isActive).isTemplate)
+    #expect(!StatusIcon.image(running: activity.isActive).isTemplate)  // the cobra keeps its colours
 }
 
 @Test(arguments: [BuddyState.idle, .listening])
